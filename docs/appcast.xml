@@ -5,5 +5,29 @@
     <link>https://paviem.github.io/ClipWhippet/appcast.xml</link>
     <description>ClipWhippet updates</description>
     <language>en</language>
+    <item>
+      <title>Version 0.1.0</title>
+      <pubDate>Fri, 27 Nov 2026 01:29:12 GMT</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/paviem/ClipWhippet/releases/tag/v0.1.0</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<p>The first release of ClipWhippet, a menu bar clipboard manager with on-device text recognition. Requires macOS 26 or later.</p>
+<h3>What&#x27;s in it</h3>
+<ul>
+<li>⌥⌘V opens your clipboard history: search everything you&#x27;ve copied, including text inside images. Pin items, paste as plain text, filter by type.</li>
+<li>⌥⌘O copies text from any area of the screen. QR codes and barcodes in the area are saved too.</li>
+<li>⌥⌘T copies a table from the screen as a real table for Numbers, Excel, Pages and Mail, or as Markdown or CSV.</li>
+<li>Copied images are read in the background, so screenshots become searchable.</li>
+<li>Drop images or PDFs on the menu bar icon to copy their text.</li>
+<li>Privacy controls: password managers are excluded by default, plus pause, retention limits and clear history. Everything stays on your Mac.</li>
+<li>Automatic updates.</li>
+</ul>
+<h3>Opening it</h3>
+<p>This build isn&#x27;t notarized by Apple yet, so macOS blocks it the first time. After trying to open it, go to System Settings → Privacy &amp; Security, scroll down and click Open Anyway.</p>
+      ]]></description>
+      <enclosure url="https://github.com/paviem/ClipWhippet/releases/download/v0.1.0/ClipWhippet-0.1.0.dmg" length="4452408" type="application/octet-stream" sparkle:edSignature="F+g1xxpVp46Ya+mv6ttR2kB3bTLyQe7XOm2h1qpXrxdFSRWVWNMWP6xtlru34VdaNUR1Z0iR+TaFXTpzOGtiAw=="/>
+    </item>
   </channel>
 </rss>
