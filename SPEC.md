@@ -140,10 +140,11 @@ Images are saved as files: the original under `blobs/`, plus a 256 px thumbnail.
 - **Update hosting:** GitHub Releases hosts the DMGs. The Sparkle `appcast.xml` is served from GitHub Pages so its URL never changes (2026-11-27).
 - **Name:** ClipWhippet. Bundle ID `com.clipwhippet.ClipWhippet` (2026-11-27).
 - **Repository and feed:** github.com/paviem/ClipWhippet (public). The appcast is served from GitHub Pages at `https://paviem.github.io/ClipWhippet/appcast.xml` (2026-11-27).
+- **License:** MIT (2026-11-27).
 - **Signing:** Apple Development until a Developer ID certificate is bought; the release pipeline is ready for Developer ID and notarization (2026-11-27).
 
 ## Open questions
-- License for the public repository (none chosen yet).
+None right now.
 
 ## Later (post-v1)
 Smart actions on detected data (`NSDataDetector`), text cleanup on paste, on-device translation, App Intents and Shortcuts, read aloud, watching a screenshot folder, Foundation Models actions, iCloud sync of pinned items.

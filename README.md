@@ -70,3 +70,6 @@ scripts/release.sh        DMG, notarization, appcast, GitHub release
 docs/                     GitHub Pages: landing page and Sparkle appcast
 ```
 History lives in `~/Library/Application Support/ClipWhippet/`.
+
+## License
+MIT. See [LICENSE](LICENSE). Bundles GRDB.swift, KeyboardShortcuts and Sparkle, which are also MIT-licensed.
