@@ -64,6 +64,12 @@ final class PanelController: NSObject, NSWindowDelegate {
         isVisible ? close() : show()
     }
 
+    #if DEBUG
+    func debugSearch(_ query: String) {
+        state.query = query
+    }
+    #endif
+
     func show() {
         let front = NSWorkspace.shared.frontmostApplication
         targetApp = front == NSRunningApplication.current ? nil : front

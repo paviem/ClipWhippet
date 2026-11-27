@@ -25,7 +25,14 @@ final class AppModel: ObservableObject {
     @Published var lastError: String?
 
     init() throws {
-        store = try Store(directory: Store.defaultDirectory)
+        #if DEBUG
+        // Lets debug builds run against a separate history, e.g. for demo screenshots.
+        let directory = ProcessInfo.processInfo.environment["CLIPWHIPPET_DATA_DIR"]
+            .map { URL(fileURLWithPath: $0, isDirectory: true) } ?? Store.defaultDirectory
+        #else
+        let directory = Store.defaultDirectory
+        #endif
+        store = try Store(directory: directory)
         monitor = PasteboardMonitor(filter: settings.privacyFilter)
         monitor.isPaused = { [weak self] in self?.isPaused ?? false }
         monitor.onCapture = { [weak self] item in self?.save(item) }
@@ -211,6 +218,13 @@ final class AppModel: ObservableObject {
     func showPanel() {
         panel.show()
     }
+
+    #if DEBUG
+    func debugShowPanel(query: String) {
+        panel.show()
+        panel.debugSearch(query)
+    }
+    #endif
 
     /// Puts an entry on the clipboard and pastes it into `target` (the app that was in front).
     func paste(_ entry: Entry, plainText: Bool, into target: NSRunningApplication?) {

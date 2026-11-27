@@ -1,6 +1,38 @@
-# ClipWhippet
+<p align="center">
+  <img src="docs/images/icon.png" width="128" height="128" alt="ClipWhippet icon">
+</p>
 
-A lightweight macOS menu bar clipboard manager with on-device OCR. See [SPEC.md](SPEC.md).
+<h1 align="center">ClipWhippet</h1>
+
+<p align="center">
+  A lightweight macOS menu bar clipboard manager with on-device OCR.<br>
+  <a href="https://github.com/paviem/ClipWhippet/releases/latest"><b>Download</b></a> ·
+  <a href="https://paviem.github.io/ClipWhippet/">Website</a> ·
+  <a href="SPEC.md">Spec</a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/panel.png" alt="The clipboard panel with pinned and recent items">
+      <p><b>Everything you've copied, one shortcut away.</b> ⌥⌘V opens your history. Pin what you reuse and paste with ↩ or ⌘1–9.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/search.png" alt="Searching for whippet finds text inside two images and an email">
+      <p><b>Search finds text inside images.</b> Copied screenshots are read on your Mac in the background, so their words are searchable.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/welcome.png" alt="The welcome window listing the shortcuts and permissions">
+      <p><b>Grab text and tables from the screen.</b> ⌥⌘O copies text from any area, QR codes included. ⌥⌘T copies a table that pastes into Numbers or Excel.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/settings.png" alt="Settings with shortcuts, updates and permissions">
+      <p><b>Private and up to date.</b> Nothing leaves your Mac. Password managers are excluded, and updates arrive automatically.</p>
+    </td>
+  </tr>
+</table>
 
 **Status:** M1–M4 are built: history, quick panel, search, pins and paste; screen text, QR code and
 table capture; auto-OCR, drop to OCR and privacy settings; app icon, welcome window, Sparkle updates

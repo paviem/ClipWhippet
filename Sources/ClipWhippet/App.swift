@@ -70,17 +70,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let mode: CaptureMode = note.userInfo?["mode"] as? String == "table" ? .table : .text
             MainActor.assumeIsolated { model?.debugCapture(rect: rect, mode: mode) }
         }
-        // userInfo "command": "readFiles" (with "paths", newline-separated), "showSettings" or "showWelcome".
+        // userInfo "command": "readFiles" (with "paths", newline-separated), "showSettings", "showWelcome", or "search" (with "query").
         DistributedNotificationCenter.default().addObserver(
             forName: .init("com.clipwhippet.debug.command"), object: nil, queue: .main
         ) { [weak model] note in
             let command = note.userInfo?["command"] as? String
             let paths = (note.userInfo?["paths"] as? String ?? "").split(separator: "\n").map { URL(fileURLWithPath: String($0)) }
+            let query = note.userInfo?["query"] as? String ?? ""
             MainActor.assumeIsolated {
                 switch command {
                 case "readFiles": model?.readDroppedFiles(paths)
                 case "showSettings": model?.showSettings(tab: paths.first.flatMap { SettingsTab(rawValue: $0.lastPathComponent) })
                 case "showWelcome": model?.showWelcome()
+                case "search": model?.debugShowPanel(query: query)
                 default: break
                 }
             }

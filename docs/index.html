@@ -5,41 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClipWhippet</title>
 <meta name="description" content="A lightweight macOS menu bar clipboard manager with on-device OCR.">
+<link rel="icon" type="image/png" href="images/icon.png">
+<meta property="og:title" content="ClipWhippet">
+<meta property="og:description" content="Clipboard history and on-device text recognition, in your Mac's menu bar.">
+<meta property="og:image" content="https://paviem.github.io/ClipWhippet/images/icon.png">
 <style>
-  :root { --bg: #f6f8fa; --fg: #1d1d1f; --muted: #6e6e73; --accent: #1f6fd8; --card: #fff; }
+  :root { --bg: #f6f8fa; --fg: #1d1d1f; --muted: #6e6e73; --accent: #1f6fd8; --card: #fff; --line: #e3e6ea; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #161618; --fg: #f5f5f7; --muted: #a1a1a6; --accent: #4c9bff; --card: #222225; }
+    :root { --bg: #161618; --fg: #f5f5f7; --muted: #a1a1a6; --accent: #4c9bff; --card: #222225; --line: #333338; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 64px 16px; }
-  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.02em; }
-  .lead { color: var(--muted); font-size: 20px; margin: 0 0 28px; }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 16px 64px; }
+  header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  header img { width: 128px; height: 128px; display: block; margin: 0 auto 12px; }
+  h1 { font-size: 44px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); font-size: 20px; margin: 0 0 24px; }
   .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-            padding: 12px 22px; border-radius: 10px; font-weight: 600; }
-  .req { color: var(--muted); font-size: 14px; margin-top: 10px; }
-  ul { background: var(--card); border-radius: 14px; padding: 20px 20px 20px 40px; margin: 36px 0; }
-  li + li { margin-top: 8px; }
-  kbd { font: 15px ui-monospace, Menlo, monospace; }
-  footer { color: var(--muted); font-size: 14px; }
+            padding: 12px 24px; border-radius: 10px; font-weight: 600; }
+  .req { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+  .shots figure { margin: 0; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+                  padding: 20px 20px 22px; display: flex; flex-direction: column; }
+  .shots .frame { position: relative; aspect-ratio: 1 / 1.05; }
+  .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  figcaption { margin-top: 12px; }
+  figcaption b { display: block; font-size: 18px; margin-bottom: 2px; }
+  figcaption span { color: var(--muted); font-size: 15px; }
+  kbd { font: 14px ui-monospace, Menlo, monospace; }
+  ul.more { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+            padding: 20px 20px 20px 40px; margin: 40px 0; }
+  ul.more li + li { margin-top: 6px; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; }
   a { color: var(--accent); }
+  @media (max-width: 680px) {
+    main { padding-top: 40px; }
+    h1 { font-size: 36px; }
+    .shots { grid-template-columns: 1fr; gap: 20px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>ClipWhippet</h1>
-  <p class="lead">Clipboard history and on-device text recognition, in your Mac's menu bar.</p>
-  <a class="button" href="https://github.com/paviem/ClipWhippet/releases/latest">Download</a>
-  <p class="req">Requires macOS 26 or later. Free and open source (MIT).</p>
-  <ul>
-    <li><kbd>⌥⌘V</kbd> search everything you've copied, including text inside images.</li>
-    <li><kbd>⌥⌘O</kbd> copy text from anywhere on screen; QR codes and barcodes too.</li>
-    <li><kbd>⌥⌘T</kbd> copy a table from the screen and paste it into Numbers or Excel.</li>
-    <li>Drop images or PDFs on the menu bar icon to copy their text.</li>
-    <li>Everything is processed and stored on your Mac. Nothing is uploaded.</li>
+  <header>
+    <img src="images/icon.png" alt="" width="128" height="128">
+    <h1>ClipWhippet</h1>
+    <p class="lead">Clipboard history and on-device text recognition, in your Mac's menu bar.</p>
+    <a class="button" href="https://github.com/paviem/ClipWhippet/releases/latest">Download</a>
+    <p class="req">Requires macOS 26 or later. Free and open source (MIT).</p>
+  </header>
+
+  <ul class="shots">
+    <li><figure>
+      <div class="frame"><img src="images/panel.png" width="506" height="566" alt="The clipboard panel with pinned and recent items"></div>
+      <figcaption><b>Everything you've copied, one shortcut away</b>
+        <span><kbd>⌥⌘V</kbd> opens your history. Pin what you reuse and paste with <kbd>↩</kbd> or <kbd>⌘1–9</kbd>.</span></figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="frame"><img src="images/search.png" width="506" height="566" alt="Searching for whippet finds text inside two images and an email" loading="lazy"></div>
+      <figcaption><b>Search finds text inside images</b>
+        <span>Copied screenshots are read on your Mac in the background, so their words are searchable.</span></figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="frame"><img src="images/welcome.png" width="572" height="620" alt="The welcome window listing the shortcuts and permissions" loading="lazy"></div>
+      <figcaption><b>Grab text and tables from the screen</b>
+        <span><kbd>⌥⌘O</kbd> copies text from any area, QR codes included. <kbd>⌥⌘T</kbd> copies a table that pastes into Numbers or Excel.</span></figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="frame"><img src="images/settings.png" width="612" height="720" alt="Settings with shortcuts, updates and permissions" loading="lazy"></div>
+      <figcaption><b>Private and up to date</b>
+        <span>Nothing leaves your Mac. Password managers are excluded, and updates arrive automatically.</span></figcaption>
+    </figure></li>
   </ul>
-  <footer><a href="https://github.com/paviem/ClipWhippet">Source on GitHub</a></footer>
+
+  <ul class="more">
+    <li>Drop images or PDFs on the menu bar icon to copy their text.</li>
+    <li>Paste as plain text, or copy tables as Markdown or CSV.</li>
+    <li>Pause capture, set how long history is kept, or clear it at any time.</li>
+  </ul>
+
+  <footer><a href="https://github.com/paviem/ClipWhippet">Source on GitHub</a> · MIT License</footer>
 </main>
 </body>
 </html>
