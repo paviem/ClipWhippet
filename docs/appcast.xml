@@ -6,6 +6,26 @@
     <description>ClipWhippet updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.2.0</title>
+      <pubDate>Fri, 27 Nov 2026 08:00:04 GMT</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/paviem/ClipWhippet/releases/tag/v0.2.0</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<h3>New</h3>
+<ul>
+<li>Edit captured text before copying. After you capture text with ⌥⌘O, it opens in a small editor next to the captured area, with a preview of the area, so you can fix anything that was misread. Press ⌘↩ to copy it, or Esc to cancel.</li>
+<li>You can turn the editor off in Settings → Text Recognition to copy text straight away, as before.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>After a capture, focus returns reliably to the app you were using.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/paviem/ClipWhippet/releases/download/v0.2.0/ClipWhippet-0.2.0.dmg" length="4492158" type="application/octet-stream" sparkle:edSignature="dsnkBrIqKQf+r7KfEKKCWkMQBA0G9jDRIqsJBpVO4iV0zBCfu5gXkl+puxj28+8nmNh8EWuydySFt+0bl/PUBw=="/>
+    </item>
+    <item>
       <title>Version 0.1.0</title>
       <pubDate>Fri, 27 Nov 2026 01:29:12 GMT</pubDate>
       <sparkle:version>2</sparkle:version>
