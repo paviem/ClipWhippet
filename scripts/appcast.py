@@ -6,6 +6,8 @@ import re
 from email.utils import formatdate
 from pathlib import Path
 
+GITHUB_ONLY = "<!-- github-only -->"
+
 EMPTY = """<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
@@ -23,7 +25,8 @@ def notes_html(path: str) -> str:
     if not path:
         return ""
     out, in_list = [], False
-    for line in Path(path).read_text().splitlines():
+    # Anything after GITHUB_ONLY is for the release page only, such as first-install help.
+    for line in Path(path).read_text().split(GITHUB_ONLY)[0].splitlines():
         line = line.rstrip()
         if line.startswith(("- ", "* ")):
             if not in_list:

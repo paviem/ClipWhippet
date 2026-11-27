@@ -1,7 +1,9 @@
 #!/bin/zsh
 # Builds a release DMG and adds it to the Sparkle appcast.
 #   scripts/release.sh 0.2.0                      build, sign, write docs/appcast.xml (local only)
-#   scripts/release.sh 0.2.0 --notes notes.md     same, with release notes ("- " lines become a list)
+#   scripts/release.sh 0.2.0 --notes notes.md     same, with release notes ("- " lines become a list).
+#                                                 Text after a "<!-- github-only -->" line appears on the
+#                                                 GitHub release but not in the app's update window.
 #   scripts/release.sh 0.2.0 --publish            also create the GitHub release and push the appcast
 #
 # Signing: SIGN_IDENTITY (or scripts/local.env) as for build-app.sh. For public releases use a
