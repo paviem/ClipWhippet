@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipWhippet</title>
+<meta name="description" content="A lightweight macOS menu bar clipboard manager with on-device OCR.">
+<style>
+  :root { --bg: #f6f8fa; --fg: #1d1d1f; --muted: #6e6e73; --accent: #1f6fd8; --card: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --fg: #f5f5f7; --muted: #a1a1a6; --accent: #4c9bff; --card: #222225; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 64px 16px; }
+  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); font-size: 20px; margin: 0 0 28px; }
+  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+            padding: 12px 22px; border-radius: 10px; font-weight: 600; }
+  .req { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  ul { background: var(--card); border-radius: 14px; padding: 20px 20px 20px 40px; margin: 36px 0; }
+  li + li { margin-top: 8px; }
+  kbd { font: 15px ui-monospace, Menlo, monospace; }
+  footer { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ClipWhippet</h1>
+  <p class="lead">Clipboard history and on-device text recognition, in your Mac's menu bar.</p>
+  <a class="button" href="https://github.com/paviem/ClipWhippet/releases/latest">Download</a>
+  <p class="req">Requires macOS 26 or later. Free.</p>
+  <ul>
+    <li><kbd>⌥⌘V</kbd> search everything you've copied, including text inside images.</li>
+    <li><kbd>⌥⌘O</kbd> copy text from anywhere on screen; QR codes and barcodes too.</li>
+    <li><kbd>⌥⌘T</kbd> copy a table from the screen and paste it into Numbers or Excel.</li>
+    <li>Drop images or PDFs on the menu bar icon to copy their text.</li>
+    <li>Everything is processed and stored on your Mac. Nothing is uploaded.</li>
+  </ul>
+  <footer><a href="https://github.com/paviem/ClipWhippet">Source on GitHub</a></footer>
+</main>
+</body>
+</html>
