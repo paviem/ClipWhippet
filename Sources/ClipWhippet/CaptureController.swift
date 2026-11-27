@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 final class CaptureController {
     private unowned let model: AppModel
     private let overlay = SelectionOverlay()
+    private let review = CaptureReviewController()
     private var previousApp: NSRunningApplication?
     private var isWorking = false
 
@@ -40,12 +41,17 @@ final class CaptureController {
     #endif
 
     private func selectionFinished(rect: NSRect?, mode: CaptureMode) {
-        // Hand focus back to the app the user was in.
-        previousApp?.activate()
+        // Hand focus back to the app the user was in, unless the text editor may open:
+        // then ClipWhippet keeps focus so the editor can take it, and returns it on close.
+        let keepFocus = rect != nil && model.settings.reviewCapturedText
+        if !keepFocus { previousApp?.activate() }
         guard let rect else { return }
         isWorking = true
         Task {
-            defer { isWorking = false }
+            defer {
+                isWorking = false
+                if keepFocus, !review.isShowing { previousApp?.activate() }
+            }
             do {
                 // Let the overlay leave the screen before grabbing it.
                 try await Task.sleep(for: .milliseconds(80))
@@ -55,7 +61,7 @@ final class CaptureController {
                 #if DEBUG
                 try? Self.pngData(image).write(to: Store.defaultDirectory.appendingPathComponent("debug-last-capture.png"))
                 #endif
-                try await process(image, mode: mode)
+                try await process(image, mode: mode, rect: rect)
                 Self.log("capture \(mode) of \(Int(rect.width))×\(Int(rect.height)) took \(ContinuousClock.now - started)")
             } catch {
                 Self.log("capture failed: \(error)")
@@ -81,7 +87,7 @@ final class CaptureController {
 
     // MARK: Recognition
 
-    private func process(_ image: CGImage, mode: CaptureMode) async throws {
+    private func process(_ image: CGImage, mode: CaptureMode, rect: NSRect) async throws {
         let png = try Self.pngData(image)
         let source = SourceApp(bundleID: Bundle.main.bundleIdentifier, name: "Screen Capture")
 
@@ -111,18 +117,34 @@ final class CaptureController {
         }
 
         let prefix = mode == .table ? "No table found. " : ""
-        if !text.isEmpty {
-            let entry = try await save(CapturedItem(.capture(text: text, image: png), source: source))
-            model.copyToClipboard(entry)
-            let words = text.split(whereSeparator: \.isWhitespace).count
-            var message = "\(prefix)Copied \(words) word\(words == 1 ? "" : "s")"
-            if !codes.isEmpty { message += " · \(codes.count) code\(codes.count == 1 ? "" : "s") saved" }
-            HUD.shared.show(message, symbol: "text.viewfinder")
+        let codesNote = codes.isEmpty ? nil : "\(codes.count) code\(codes.count == 1 ? "" : "s") saved"
+        if !text.isEmpty, model.settings.reviewCapturedText {
+            // Let the user correct the text first; nothing is copied or saved until they do.
+            let note = [mode == .table ? "No table found." : nil, codesNote].compactMap { $0 }.joined(separator: " · ")
+            review.show(text: text, image: image, near: rect, note: note.isEmpty ? nil : note, returnTo: previousApp) { [weak self] edited in
+                Task { await self?.copyCapturedText(edited, image: png, source: source, prefix: "") }
+            }
+        } else if !text.isEmpty {
+            await copyCapturedText(text, image: png, source: source, prefix: prefix, codesNote: codesNote)
         } else if let first = codeEntries.first {
             model.copyToClipboard(first)
             HUD.shared.show("Copied code: \(Self.shortened(first.text ?? ""))", symbol: "qrcode.viewfinder")
         } else {
             HUD.shared.show(mode == .table ? "No table or text found" : "No text found", symbol: "text.viewfinder")
+        }
+    }
+
+    /// Saves captured text (with the captured image) to history and copies it.
+    private func copyCapturedText(_ text: String, image png: Data, source: SourceApp, prefix: String, codesNote: String? = nil) async {
+        do {
+            let entry = try await save(CapturedItem(.capture(text: text, image: png), source: source))
+            model.copyToClipboard(entry)
+            let words = text.split(whereSeparator: \.isWhitespace).count
+            var message = "\(prefix)Copied \(words) word\(words == 1 ? "" : "s")"
+            if let codesNote { message += " · \(codesNote)" }
+            HUD.shared.show(message, symbol: "text.viewfinder")
+        } catch {
+            HUD.shared.show("Couldn't save the text: \(error.localizedDescription)", symbol: "exclamationmark.triangle")
         }
     }
 

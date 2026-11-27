@@ -235,6 +235,12 @@ private struct OCRSettings: View {
                     .foregroundStyle(.secondary)
             }
             Section {
+                Toggle("Edit captured text before copying", isOn: $settings.reviewCapturedText)
+                Text("After you capture text from the screen, it opens in an editor so you can fix it. Press ⌘↩ to copy. When off, the text is copied right away.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Section {
                 Picker("Language", selection: languageBinding) {
                     Text("Automatic").tag("")
                     Divider()

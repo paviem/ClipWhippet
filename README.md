@@ -79,6 +79,8 @@ scripts/release.sh 0.2.0 --notes notes.md --publish  # also create the GitHub re
   ⌘1–9 to pick, ⌘P to pin, ⌘⌫ to delete, ⇥ to change filter, Esc to close.
 - **⌥⌘O** captures text from an area of the screen (hold ⇧ while dragging for a table);
   **⌥⌘T** captures a table. QR codes and barcodes in the area are saved too.
+  Captured text opens in an editor first: fix anything that was misread, then press **⌘↩** to copy
+  (Esc cancels). Turn this off in Settings → Text Recognition to copy straight away.
   Needs **Screen Recording** access.
 - Text in copied images is read in the background, so screenshots are searchable.
 - Drop images or PDFs on the menu bar icon or the panel (or use **Read Text from File…**)

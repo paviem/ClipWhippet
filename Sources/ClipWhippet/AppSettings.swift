@@ -12,6 +12,11 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(autoOCR, forKey: Keys.autoOCR) }
     }
 
+    /// Show captured screen text in an editor before copying it (F5).
+    @Published var reviewCapturedText: Bool {
+        didSet { defaults.set(reviewCapturedText, forKey: Keys.reviewCapturedText) }
+    }
+
     /// Languages for text recognition, most preferred first. Empty means automatic.
     @Published var ocrLanguages: [String] {
         didSet { defaults.set(ocrLanguages, forKey: Keys.ocrLanguages) }
@@ -37,6 +42,7 @@ final class AppSettings: ObservableObject {
 
     private enum Keys {
         static let autoOCR = "autoOCR"
+        static let reviewCapturedText = "reviewCapturedText"
         static let ocrLanguages = "ocrLanguages"
         static let retentionDays = "retentionDays"
         static let maxItems = "maxItems"
@@ -47,12 +53,14 @@ final class AppSettings: ObservableObject {
         self.defaults = defaults
         defaults.register(defaults: [
             Keys.autoOCR: true,
+            Keys.reviewCapturedText: true,
             Keys.ocrLanguages: [String](),
             Keys.retentionDays: 30,
             Keys.maxItems: 5_000,
             Keys.excludedBundleIDs: PrivacyFilter.defaultExcludedBundleIDs.sorted(),
         ])
         autoOCR = defaults.bool(forKey: Keys.autoOCR)
+        reviewCapturedText = defaults.bool(forKey: Keys.reviewCapturedText)
         ocrLanguages = defaults.stringArray(forKey: Keys.ocrLanguages) ?? []
         retentionDays = defaults.integer(forKey: Keys.retentionDays)
         maxItems = defaults.integer(forKey: Keys.maxItems)

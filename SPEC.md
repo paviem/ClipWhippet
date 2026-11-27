@@ -53,7 +53,9 @@ A lightweight macOS menu bar app that combines a searchable clipboard history wi
 ### F5. Screen OCR capture
 - A global hotkey (default ⌥⌘O) dims the screen and shows a crosshair. Drag to select an area.
 - Capture the area with ScreenCaptureKit (`SCScreenshotManager`), then read it with Vision `RecognizeTextRequest` (accurate mode, language correction on).
-- Copy the recognized text to the clipboard and save it to history with the image attached. A small HUD confirms it worked ("Copied 42 words").
+- The recognized text opens in a small editor next to the captured area, with a preview of the area above it, so mistakes can be fixed before anything is copied. ⌘↩ (Copy) copies the edited text and saves it to history with the image attached; Esc (Cancel) or closing the window drops it. Focus then returns to the app the user was in.
+- A setting in Text Recognition ("Edit captured text before copying", on by default) skips the editor: the text is copied and saved right away. A small HUD confirms it worked ("Copied 42 words").
+- Tables (F5a) and barcodes are copied straight away, without the editor.
 - Barcodes and QR codes in the same area are detected too (`DetectBarcodesRequest`). A found payload is offered as a separate result.
 - **Done when:** the text of a typical paragraph is on the clipboard less than 1 s after the drag ends.
 - The first recognition after a new build is installed can take up to a minute while macOS prepares Vision's models. ClipWhippet runs a small warm-up recognition in the background on the first launch of each build, so the user's first capture is fast. Normal launches skip it to keep idle memory low.
@@ -86,7 +88,7 @@ A lightweight macOS menu bar app that combines a searchable clipboard history wi
 ### F9. Menu bar and settings
 - Menu bar menu: recent 10 items, Capture text, Pause, Settings…, Check for Updates…, Quit.
 - On first launch a welcome window lists the hotkeys and has buttons to grant Accessibility and Screen Recording.
-- Settings tabs: General (hotkeys, launch at login via `SMAppService`, permission status, update checks), History (retention, item limit, clear history, excluded apps), Text Recognition (auto-OCR switch, language: Automatic or one chosen language).
+- Settings tabs: General (hotkeys, launch at login via `SMAppService`, permission status, update checks), History (retention, item limit, clear history, excluded apps), Text Recognition (auto-OCR switch, edit captured text before copying, language: Automatic or one chosen language).
 
 ## Permissions
 | Permission | Needed for | When to ask |
